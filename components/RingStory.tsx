@@ -74,7 +74,7 @@ export function RingStory() {
 
         <dl className="mt-8 grid w-full max-w-2xl grid-cols-3 gap-3 sm:gap-6">
           {facts.map((f) => (
-            <div key={f.label} className="rs-fact rounded-2xl border border-gold/25 bg-ink/50 px-3 py-4 backdrop-blur">
+            <div key={f.label} className="rs-fact rounded-2xl border border-gold/25 bg-ink/65 px-3 py-4">
               <dt className="font-display text-xl font-bold text-gold sm:text-3xl">{f.value}</dt>
               <dd className="mt-1 text-[11px] leading-snug text-cream/75 sm:text-xs">{f.label}</dd>
             </div>

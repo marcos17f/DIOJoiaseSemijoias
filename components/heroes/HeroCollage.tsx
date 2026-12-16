@@ -23,14 +23,19 @@ export function HeroCollage() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const loops: gsap.core.Tween[] = [];
         gsap.utils.toArray<HTMLElement>(".c-col").forEach((el) => {
           const dir = Number(el.dataset.dir);
           const speed = Number(el.dataset.speed);
-          gsap.fromTo(el, { yPercent: dir < 0 ? 0 : -50 }, { yPercent: dir < 0 ? -50 : 0, duration: speed, ease: "none", repeat: -1 });
+          loops.push(gsap.fromTo(el, { yPercent: dir < 0 ? 0 : -50 }, { yPercent: dir < 0 ? -50 : 0, duration: speed, ease: "none", repeat: -1 }));
         });
+        // Fora da tela não há por que animar 32 imagens.
+        const io = new IntersectionObserver(([e]) => loops.forEach((t) => (e.isIntersecting ? t.resume() : t.pause())));
+        io.observe(root.current!);
         gsap.fromTo(".c-grid", { scale: 1.15, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6, ease: "power3.out" });
         gsap.fromTo(".c-line", { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: 0.15, delay: 0.5 });
         gsap.fromTo(".c-in", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, delay: 1.1 });
+        return () => io.disconnect();
       });
     },
     { scope: root },

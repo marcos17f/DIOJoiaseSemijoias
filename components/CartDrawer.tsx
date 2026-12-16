@@ -41,13 +41,13 @@ export function CartDrawer() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[80]">
+        <motion.div className="fixed inset-0 z-[80]" exit={{ pointerEvents: "none" }}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/70"
           />
           <motion.aside
             aria-label="Sacola de compras"
@@ -146,7 +146,7 @@ export function CartDrawer() {
               </button>
             </div>
           </motion.aside>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );
