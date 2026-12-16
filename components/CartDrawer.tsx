@@ -91,8 +91,8 @@ export function CartDrawer() {
                         className="size-16 shrink-0 rounded-lg border border-gold/20 bg-panel-2 object-cover"
                       />
                     )}
-                    <div className="flex flex-1 flex-col">
-                      <p className="mb-1 text-sm">{item.name}</p>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <p className="mb-1 text-sm [overflow-wrap:anywhere]">{item.name}</p>
                       <p className="mb-2.5 text-[13px] text-gold">
                         {formatPrice(item.price)} <span className="text-[11px] text-muted">cada</span>
                       </p>
@@ -122,7 +122,7 @@ export function CartDrawer() {
                     <button
                       type="button"
                       onClick={() => remove(item.id)}
-                      className="self-start text-xs text-muted underline transition-colors hover:text-cream"
+                      className="shrink-0 self-start text-xs text-muted underline transition-colors hover:text-cream"
                     >
                       Remover
                     </button>

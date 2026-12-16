@@ -2,26 +2,25 @@ import { Benefits } from "@/components/Benefits";
 import { Blog } from "@/components/Blog";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Categories } from "@/components/Categories";
+import { HeroCollage } from "@/components/heroes/HeroCollage";
 import { FloatingButtons } from "@/components/FloatingButtons";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
 import { Newsletter } from "@/components/Newsletter";
 import { PriceRanges } from "@/components/PriceRanges";
 import { ProductSection } from "@/components/ProductSection";
 import { Reviews } from "@/components/Reviews";
 import { RingStory } from "@/components/RingStory";
-import { InfoBar, Ticker } from "@/components/TopBars";
+import { Ticker } from "@/components/TopBars";
 import { bestSellers, launches, outlet } from "@/lib/products";
 
 export default function Home() {
   return (
     <>
-      <Ticker />
-      <InfoBar />
       <Header />
       <main>
-        <Hero />
+        <HeroCollage />
+        <Ticker />
         <Categories />
         <RingStory />
         <ProductSection
